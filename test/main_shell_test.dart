@@ -152,8 +152,8 @@ void main() {
     expect(find.text('First Sip'), findsWidgets);
     await tester.tap(find.text('First Sip').first);
     await tester.pumpAndSettle();
-    expect(find.text('Close'), findsOneWidget);
-    await tester.tap(find.text('Close'));
+    expect(find.byTooltip('Close'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Home').last);

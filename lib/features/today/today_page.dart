@@ -480,15 +480,16 @@ class TodayPage extends ConsumerWidget {
               drinkName: drink.name,
               onComplete: () => messenger.hideCurrentSnackBar(),
             ),
-            backgroundColor: palette.brand50,
+            backgroundColor: palette.surfaceRaised,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
+              side: BorderSide(color: palette.stone800, width: 1),
             ),
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             action: SnackBarAction(
               label: 'Undo',
-              textColor: palette.brand700,
+              textColor: palette.brand500,
               onPressed: () async {
                 final draft = DrinkDraft(
                   name: drink.name,
@@ -536,7 +537,7 @@ class _UndoSnackbarContent extends StatelessWidget {
           child: Text(
             '$drinkName deleted',
             style: TextStyle(
-              color: palette.stone900,
+              color: palette.textPrimary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -551,8 +552,8 @@ class _UndoSnackbarContent extends StatelessWidget {
               child: CircularProgressIndicator(
                 value: value,
                 strokeWidth: 2.5,
-                color: palette.brand700.withValues(alpha: 0.8),
-                backgroundColor: palette.brand700.withValues(alpha: 0.15),
+                color: palette.brand500,
+                backgroundColor: palette.brand500.withValues(alpha: 0.2),
               ),
             );
           },

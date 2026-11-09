@@ -177,8 +177,11 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
     ): RemoteViews {
         val minWidth = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
         val minHeight = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0) ?: 0
-        val isTall = minHeight >= 105 && minWidth >= 170
-        val isUltraNarrow = minWidth in 1..180
+        val isWide = minWidth >= 225
+        val isTall = minHeight >= 105
+        val isHeroDashboard = isWide && isTall
+        val isSquare = !isWide && isTall
+        val isCompactBar = isWide && !isTall
         val theme = WidgetThemeHelper.resolve(widgetData)
         val activeMg = decay.activeMg
         val isSleepSafe = activeMg <= 50
@@ -202,6 +205,9 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
             setTextColor(R.id.widget_title, theme.textMuted)
             setTextColor(R.id.widget_updated_text, theme.textMuted)
 
+            // Hide updated timestamp in narrow cards (< 225dp: 2x1 and 2x2) so it never overlaps the title!
+            setViewVisibility(R.id.widget_updated_text, if (isWide) View.VISIBLE else View.GONE)
+
             setInt(R.id.widget_refresh_btn, "setBackgroundResource", theme.btnBgRes)
             setInt(R.id.widget_refresh_btn, "setColorFilter", theme.textMuted)
 
@@ -209,7 +215,7 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
             setTextColor(R.id.widget_active_unit, theme.textMuted)
 
             // Status pill text - in narrow screens, use concise representation
-            val displayStatus = if (minWidth in 1..210 && !isSleepSafe && !decay.statusText.contains("Safe by")) {
+            val displayStatus = if (!isWide && !isSleepSafe && !decay.statusText.contains("Safe by")) {
                 "Safe ~${decay.hoursToClear}h"
             } else {
                 decay.statusText
@@ -245,13 +251,15 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
             val todayTotal = widgetData.getSafeInt("today_total_mg", activeMg)
             val todayLimit = widgetData.getSafeInt("today_limit_mg", 400)
 
-            if (isTall) {
-                // === LARGE / TALL MODE: Rich full-height dashboard ===
+            if (isHeroDashboard) {
+                // === TIER 4: 4×2 Hero Dashboard (Wide AND Tall) ===
                 setViewVisibility(R.id.widget_metrics_box, View.GONE)
                 setViewVisibility(R.id.widget_large_today_box, View.VISIBLE)
                 setViewVisibility(R.id.widget_milestones_row, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_1_card, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_2_card, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_3_card, View.VISIBLE)
                 setViewVisibility(R.id.widget_large_clearance_footnote, View.VISIBLE)
-                setViewVisibility(R.id.widget_updated_text, View.VISIBLE)
 
                 // Theme Today's Total box
                 setInt(R.id.widget_large_today_box, "setBackgroundResource", theme.btnBgRes)
@@ -282,39 +290,63 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
 
                 // Footnote
                 setTextColor(R.id.widget_large_clearance_footnote, theme.brandAccent)
-                val footnoteText = if (isSleepSafe) {
-                    "✓ Sleep ready • System clear"
-                } else {
-                    "Clears to safe sleep level in ~${decay.hoursToClear} hours"
-                }
+                val footnoteText = if (isSleepSafe) "✓ Sleep ready • System clear" else "Clears to safe sleep level in ~${decay.hoursToClear}h"
                 setTextViewText(R.id.widget_large_clearance_footnote, footnoteText)
-            } else {
-                // === COMPACT / SHORT MODE ===
+            } else if (isSquare) {
+                // === TIER 3: 2×2 Square Card (Narrow AND Tall — Image 2 Fix!) ===
+                // Never show side-by-side Today box in 2x2 to prevent horizontal squishing!
+                setViewVisibility(R.id.widget_large_today_box, View.GONE)
+                setViewVisibility(R.id.widget_metrics_box, View.GONE)
+
+                // Show 2 clean milestone cards below (each ~75dp wide, comfortable fit!)
+                setViewVisibility(R.id.widget_milestones_row, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_1_card, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_2_card, View.VISIBLE)
+                setViewVisibility(R.id.widget_milestone_3_card, View.GONE) // Hide 3rd milestone so 2 cards fit comfortably
+
+                setInt(R.id.widget_milestone_1_card, "setBackgroundResource", theme.btnBgRes)
+                setTextColor(R.id.widget_milestone_1_title, theme.textMuted)
+                setTextColor(R.id.widget_milestone_1_mg, theme.textPrimary)
+                setTextColor(R.id.widget_milestone_1_sub, theme.textMuted)
+                setTextViewText(R.id.widget_milestone_1_mg, "$activeMg mg")
+
+                setInt(R.id.widget_milestone_2_card, "setBackgroundResource", theme.btnBgRes)
+                setTextColor(R.id.widget_milestone_2_title, theme.textMuted)
+                setTextColor(R.id.widget_milestone_2_mg, context.getColor(R.color.widget_status_amber))
+                setTextColor(R.id.widget_milestone_2_sub, theme.textMuted)
+                setTextViewText(R.id.widget_milestone_2_mg, "$halfLifeMg mg")
+
+                // Footnote
+                setViewVisibility(R.id.widget_large_clearance_footnote, View.VISIBLE)
+                setTextColor(R.id.widget_large_clearance_footnote, theme.brandAccent)
+                val footnoteText = if (isSleepSafe) "✓ Sleep ready • System clear" else "Clears to safe level in ~${decay.hoursToClear}h"
+                setTextViewText(R.id.widget_large_clearance_footnote, footnoteText)
+            } else if (isCompactBar) {
+                // === TIER 2: 4×1 Action Bar (Wide AND Short) ===
                 setViewVisibility(R.id.widget_large_today_box, View.GONE)
                 setViewVisibility(R.id.widget_milestones_row, View.GONE)
                 setViewVisibility(R.id.widget_large_clearance_footnote, View.GONE)
 
-                if (isUltraNarrow) {
-                    setViewVisibility(R.id.widget_metrics_box, View.GONE)
-                    setViewVisibility(R.id.widget_updated_text, View.GONE)
-                } else {
-                    setViewVisibility(R.id.widget_metrics_box, View.VISIBLE)
-                    setViewVisibility(R.id.widget_updated_text, View.VISIBLE)
+                setViewVisibility(R.id.widget_metrics_box, View.VISIBLE)
+                setInt(R.id.widget_metrics_box, "setBackgroundResource", theme.btnBgRes)
+                setTextColor(R.id.widget_in_6h_label, theme.textMuted)
+                setTextColor(R.id.widget_half_life_text, context.getColor(R.color.widget_status_amber))
+                setTextViewText(R.id.widget_half_life_text, "$halfLifeMg mg")
 
-                    setInt(R.id.widget_metrics_box, "setBackgroundResource", theme.btnBgRes)
-                    setTextColor(R.id.widget_in_6h_label, theme.textMuted)
-                    setTextColor(R.id.widget_half_life_text, context.getColor(R.color.widget_status_amber))
-                    setTextViewText(R.id.widget_half_life_text, "$halfLifeMg mg")
+                setTextColor(R.id.widget_today_label, theme.textMuted)
+                setTextColor(R.id.widget_today_total_text, theme.brandAccent)
+                setTextViewText(R.id.widget_today_total_text, "$todayTotal / $todayLimit mg")
 
-                    setTextColor(R.id.widget_today_label, theme.textMuted)
-                    setTextColor(R.id.widget_today_total_text, theme.brandAccent)
-                    setTextViewText(R.id.widget_today_total_text, "$todayTotal / $todayLimit mg")
-
-                    setTextColor(R.id.widget_clears_label, theme.textMuted)
-                    setTextColor(R.id.widget_clearance_notice, theme.textPrimary)
-                    val clearDisplay = if (isSleepSafe) "0h" else "~${decay.hoursToClear}h"
-                    setTextViewText(R.id.widget_clearance_notice, clearDisplay)
-                }
+                setTextColor(R.id.widget_clears_label, theme.textMuted)
+                setTextColor(R.id.widget_clearance_notice, theme.textPrimary)
+                val clearDisplay = if (isSleepSafe) "0h" else "~${decay.hoursToClear}h"
+                setTextViewText(R.id.widget_clearance_notice, clearDisplay)
+            } else {
+                // === TIER 1: 2×1 Glance Card (Narrow AND Short) ===
+                setViewVisibility(R.id.widget_large_today_box, View.GONE)
+                setViewVisibility(R.id.widget_metrics_box, View.GONE)
+                setViewVisibility(R.id.widget_milestones_row, View.GONE)
+                setViewVisibility(R.id.widget_large_clearance_footnote, View.GONE)
             }
         }
     }

@@ -38,21 +38,35 @@ class BadgeDetailSheet extends StatelessWidget {
         right: 20,
         bottom: MediaQuery.paddingOf(context).bottom + 20,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: palette.stone700,
-                borderRadius: BorderRadius.circular(2),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Header with drag handle and standard close button
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(width: 24),
+                  Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: palette.stone700,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Close',
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    onPressed: () => Navigator.pop(context),
+                    icon: Icon(Icons.close, color: palette.textMuted, size: 20),
+                  ),
+                ],
               ),
-            ),
-          ),
-          const SizedBox(height: 20),
+              const SizedBox(height: 12),
 
           // Badge Hero Icon
           Container(
@@ -233,32 +247,10 @@ class BadgeDetailSheet extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-
-          // Dismiss Button
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: palette.stone800),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: Text(
-                'Close',
-                style: TextStyle(
-                  color: palette.textPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
         ],
       ),
-    );
+    ),
+  ),
+);
   }
 }

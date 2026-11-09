@@ -169,8 +169,8 @@ class QuickLogWidgetProvider : HomeWidgetProvider() {
             setOnClickPendingIntent(R.id.widget_container, openAppPendingIntent)
 
             // Header adaptations for compact sizes
-            val isNarrow = minWidth in 1..180
-            val isUltraNarrow = minWidth in 1..150
+            // Narrow widths (< 225dp: 2-cell wide, e.g. 2x1 and 2x2)
+            val isNarrow = minWidth in 1..220
 
             setViewVisibility(R.id.widget_custom_log_btn, if (isNarrow) View.GONE else View.VISIBLE)
             setViewVisibility(R.id.widget_quick_subtitle, if (isNarrow) View.GONE else View.VISIBLE)
@@ -206,8 +206,9 @@ class QuickLogWidgetProvider : HomeWidgetProvider() {
                 val (btnId, nameId, mgAndIcon) = drinkSlots[index]
                 val (mgId, iconId) = mgAndIcon
 
-                // Only hide 3rd column in extremely narrow (< 150dp) 1-cell widgets
-                if (isUltraNarrow && (index == 2 || index == 5)) {
+                // In narrow (< 225dp) 2-cell widgets, hide the 3rd column (index 2 and 5)
+                // so the remaining 2 columns share the width at ~72dp each, completely eliminating drink name truncation.
+                if (isNarrow && (index == 2 || index == 5)) {
                     setViewVisibility(btnId, View.GONE)
                 } else {
                     setViewVisibility(btnId, View.VISIBLE)

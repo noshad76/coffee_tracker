@@ -44,6 +44,8 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
     final record = widget.initialRecord;
     if (record != null) {
       photoPath = record.photoPath;
+      temperature = record.temperature.toLowerCase() == 'iced' ? 'Iced' : 'Hot';
+      location = record.location;
       name = TextEditingController(text: record.name);
       caffeine = TextEditingController(text: '${record.caffeineMg}');
       volume = TextEditingController(text: '${record.volumeMl}');
@@ -51,22 +53,10 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
         text: (record.priceCents / 100).toStringAsFixed(2),
       );
       note = TextEditingController(text: record.note ?? '');
-      if (record.location == 'home') {
-        location = 'home';
-        cafeName = TextEditingController(text: '');
-      } else if (record.location == 'cafe') {
-        location = 'cafe';
-        cafeName = TextEditingController(text: record.cafeName ?? '');
-      } else if (record.location == 'work') {
-        location = 'work';
+      if (record.location == 'cafe' || record.location == 'work') {
         cafeName = TextEditingController(text: record.cafeName ?? '');
       } else {
-        location = 'custom';
-        cafeName = TextEditingController(
-          text:
-              record.cafeName ??
-              (record.location != 'custom' ? record.location : ''),
-        );
+        cafeName = TextEditingController(text: '');
       }
       final knownCupStyles = const [
         'Ceramic Mug (Default)',
@@ -224,8 +214,8 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
         ),
         child: SafeArea(
           top: false,
-          child: ListView(
-            shrinkWrap: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               // Header
               Row(
@@ -248,11 +238,14 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-
-              // DRINK Section
-              _fieldLabel(context, 'DRINK'),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    // DRINK Section
+                    _fieldLabel(context, 'DRINK'),
+                    const SizedBox(height: 8),
               SizedBox(
                 height: 98,
                 child: ListView(
@@ -692,42 +685,45 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
                     style: TextStyle(color: palette.stateDanger, fontSize: 12),
                   ),
                 ),
-              const SizedBox(height: 20),
-
-              // Big Action Button
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: FilledButton(
-                  onPressed: saving ? null : _save,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: palette.brand500,
-                    disabledBackgroundColor: palette.brand500.withValues(
-                      alpha: 0.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: Text(
-                    saving
-                        ? 'Saving...'
-                        : (widget.initialRecord == null
-                              ? 'Log Entry'
-                              : 'Save Changes'),
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
             ],
           ),
         ),
-      ),
-    );
+        const SizedBox(height: 12),
+
+        // Pinned Action Button
+        SizedBox(
+          width: double.infinity,
+          height: 50,
+          child: FilledButton(
+            onPressed: saving ? null : _save,
+            style: FilledButton.styleFrom(
+              backgroundColor: palette.brand500,
+              disabledBackgroundColor: palette.brand500.withValues(
+                alpha: 0.5,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+            child: Text(
+              saving
+                  ? 'Saving...'
+                  : (widget.initialRecord == null
+                        ? 'Log Entry'
+                        : 'Save Changes'),
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+);
   }
 
   Widget _fieldLabel(BuildContext context, String text) {
@@ -837,8 +833,8 @@ class _LogDrinkSheetState extends ConsumerState<LogDrinkSheet> {
           : cafeName.text.trim();
     } else {
       final customName = cafeName.text.trim();
-      savedLocation = customName.isNotEmpty ? customName : 'custom';
-      savedPlaceName = customName.isNotEmpty ? customName : null;
+      savedLocation = location;
+      savedPlaceName = customName.isNotEmpty ? customName : location;
     }
 
     try {

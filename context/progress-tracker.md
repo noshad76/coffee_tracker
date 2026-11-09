@@ -19,7 +19,31 @@
     - Fixed SharedPreferences namespace collision by standardizing on `HomeWidgetPreferences` across all native providers and Flutter.
     - Guarded `TrackingController._syncWidgets` against null preferences during startup/resume, eliminating accidental theme resets to 'coffee' or data wipes.
     - Added `_processPendingWidgetLogs` in `MainShell` to ingest queued widget logs into Drift reliably on resume without race conditions.
-  - Full test suite passing (20/20 tests, 0 analyze warnings).
+- [x] Fix Light Mode undo snackbar text contrast with `palette.textPrimary` and `palette.surfaceRaised`
+- [x] Remove repetitive "You can change this anytime in Settings." from onboarding steps to streamline copy and save vertical height
+- [x] Unify `BadgeDetailSheet` close button with standard top-right `Icons.close` and eliminate bottom outline button
+- [x] Fix aspect-ratio scrolling bug in `LogDrinkSheet` by pinning action button and ensuring compact onboarding screens adapt cleanly
+- [x] Add high-res `android:previewImage` drawables (`widget_preview_metabolism` and `widget_preview_quick_log`) fixing Honor launcher missing widget showcase
+- [x] Build interactive Widget Studio HTML lab for live responsive sizing, theme testing, and redesign concept selection
+- [x] Standardize Android/Honor widgets into 4 purposeful Material 3 tiers (2×1 Glance, 4×1 Action Bar, 2×2 Square Card, 4×2 Hero Dashboard) with 24dp card radii, eliminating arbitrary stretching and micro-text clutter
+- [x] Fix Edit Drink temperature & custom location preservation in `LogDrinkSheet`:
+  - Case-insensitive temperature matching (`Iced` / `Hot`) properly restores temperature toggle on edit.
+  - Custom location retention saves and restores the exact location string without resetting to 'custom' or default.
+- [x] Fix Quick Log narrow widget truncation on 2-cell wide home screens:
+  - In `minWidth < 225dp`, gracefully hide the 3rd column so 2 columns share the row width (~72dp each), completely eliminating name truncation.
+  - Standardized symmetrical 2dp margins and 4dp internal padding across all 6 buttons.
+- [x] Fix Metabolism 2×2 square widget collisions:
+  - Constrained header title to the left of the refresh button and hid timestamp in narrow cards, preventing title/timestamp overlap.
+  - In square mode, hide Today box to give caffeine display full width and show 2 clean milestone cards (~75dp each), preventing vertical letter wrapping.
+- [x] Replace app logo with new brand mark across all native platform targets:
+  - Processed new calendar-and-cup vector mark (#3B221C espresso calendar badge, solid white coffee cup & handle, notification dot).
+  - Generated crisp 1024x1024 master project icon (`assets/icons/app_icon.png`) and transparent asset (`assets/icons/app_logo.png`).
+  - Generated full Android adaptive foregrounds (`ic_launcher_foreground.png` for mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi) scaled strictly within Android's 66dp safe circular zone (max radius 125.7px in 432px canvas), preventing mask clipping across Samsung One UI, Google Pixel, and Honor/Xiaomi launchers.
+  - Set Android adaptive background to `#FFFFFF` in `android/app/src/main/res/values/colors.xml`.
+  - Generated full Android legacy launcher icons (`ic_launcher.png` from mdpi up to xxxhdpi).
+  - Generated 15-file iOS AppIcon set (`ios/Runner/Assets.xcassets/AppIcon.appiconset/`) from 20x20 up to 1024x1024.
+  - Generated macOS AppIcon set, Web icons (192, 512, maskable, favicon), and Windows multi-resolution `app_icon.ico`.
+- [x] Full test suite passing (20/20 tests, 0 analyze warnings).
 
 **Next:** Continuous maintenance and future feature iterations based on local offline coffee journeys.
 

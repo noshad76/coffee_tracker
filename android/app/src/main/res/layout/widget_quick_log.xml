@@ -5,10 +5,10 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:paddingStart="10dp"
-    android:paddingEnd="10dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp">
 
     <!-- Header: Quick Log Title and Custom Log Button -->
     <RelativeLayout
@@ -25,19 +25,19 @@
 
             <ImageView
                 android:id="@+id/widget_header_icon"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
                 android:src="@drawable/ic_widget_coffee" />
 
             <TextView
                 android:id="@+id/widget_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="6dp"
                 android:letterSpacing="0.08"
                 android:text="QUICK LOG"
                 android:textColor="@color/widget_text_muted"
-                android:textSize="10.5sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -47,7 +47,7 @@
                 android:layout_marginStart="5dp"
                 android:text="• 1-Tap"
                 android:textColor="@color/widget_text_muted"
-                android:textSize="9.5sp" />
+                android:textSize="10.5sp" />
         </LinearLayout>
 
         <TextView
@@ -57,13 +57,13 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:background="@drawable/widget_button_background"
-            android:paddingStart="8dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="2dp"
+            android:paddingStart="10dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="3dp"
             android:text="+ Custom"
             android:textColor="@color/widget_brand_accent"
-            android:textSize="9.5sp"
+            android:textSize="10.5sp"
             android:textStyle="bold" />
     </RelativeLayout>
 
@@ -72,7 +72,7 @@
         android:id="@+id/widget_drinks_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -90,20 +90,22 @@
                 android:id="@+id/widget_drink_btn_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_weight="1"
                 android:background="@drawable/widget_button_background"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_0"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/ic_drink_espresso" />
 
                 <TextView
@@ -112,20 +114,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
+                    android:singleLine="true"
                     android:text="Espresso"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_0"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
                     android:text="75 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Drink 1 -->
@@ -140,14 +146,15 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_1"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/ic_drink_mug" />
 
                 <TextView
@@ -156,20 +163,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
+                    android:singleLine="true"
                     android:text="Americano"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
                     android:text="150 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Drink 2 -->
@@ -177,21 +188,23 @@
                 android:id="@+id/widget_drink_btn_2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="3dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_weight="1"
                 android:background="@drawable/widget_button_background"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_2"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_drink_tea" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_drink_latte" />
 
                 <TextView
                     android:id="@+id/widget_drink_name_2"
@@ -199,54 +212,59 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="Matcha"
+                    android:singleLine="true"
+                    android:text="Latte"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:text="70 mg"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:text="120 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Row 2: Drinks 3, 4, 5 -->
+        <!-- Row 2: Drinks 3, 4, 5 (visible in larger / taller sizes) -->
         <LinearLayout
             android:id="@+id/widget_drinks_row_2"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="horizontal"
-            android:visibility="gone">
+            android:orientation="horizontal">
 
             <!-- Drink 3 -->
             <LinearLayout
                 android:id="@+id/widget_drink_btn_3"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_weight="1"
                 android:background="@drawable/widget_button_background"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_3"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_drink_latte" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_drink_coldbrew" />
 
                 <TextView
                     android:id="@+id/widget_drink_name_3"
@@ -254,20 +272,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="Latte"
+                    android:singleLine="true"
+                    android:text="Cold Brew"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:text="120 mg"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:text="200 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Drink 4 -->
@@ -282,15 +304,16 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_4"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_drink_coldbrew" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_drink_tea" />
 
                 <TextView
                     android:id="@+id/widget_drink_name_4"
@@ -298,20 +321,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="Cold Brew"
+                    android:singleLine="true"
+                    android:text="Tea"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:text="200 mg"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:text="50 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Drink 5 -->
@@ -319,21 +346,23 @@
                 android:id="@+id/widget_drink_btn_5"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="3dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_weight="1"
                 android:background="@drawable/widget_button_background"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingStart="4dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="4dp"
-                android:paddingBottom="4dp">
+                android:paddingBottom="5dp">
 
                 <ImageView
                     android:id="@+id/widget_drink_icon_5"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_drink_latte" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_drink_energy" />
 
                 <TextView
                     android:id="@+id/widget_drink_name_5"
@@ -341,20 +370,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:text="Cappuccino"
+                    android:singleLine="true"
+                    android:text="Energy"
                     android:textColor="@color/widget_text_primary"
-                    android:textSize="10sp"
+                    android:textSize="11.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/widget_drink_mg_5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
                     android:text="80 mg"
                     android:textColor="@color/widget_brand_accent"
-                    android:textSize="9sp" />
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

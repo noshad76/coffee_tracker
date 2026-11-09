@@ -54,13 +54,6 @@ class _FavoritesContent extends StatelessWidget {
             );
           },
         ),
-        if (selected.length == 3) ...[
-          const SizedBox(height: AppSpacing.x3),
-          const _Description(
-            'You can change your favorites anytime in Settings.',
-            centered: true,
-          ),
-        ],
       ],
     );
   }

@@ -208,6 +208,20 @@ Last updated: 2026-10-10
 | Subtitle | `palette.textMuted` ("Tap to edit reminder time") |
 | Time Picker | Native Material `showTimePicker` with theme preset palette styling |
 | Notification Logo | High-resolution app launcher logo (`@mipmap/ic_launcher`) as small icon and large avatar bitmap with `0xFFA6663E` brand accent |
+
+### Brand Mark & App Icons
+
+Files: `assets/icons/app_icon.png`, `assets/icons/app_logo.png`, `android/app/src/main/res/mipmap-*/`, `ios/Runner/Assets.xcassets/AppIcon.appiconset/`, `macos/Runner/Assets.xcassets/AppIcon.appiconset/`, `windows/runner/resources/app_icon.ico`, `web/icons/`
+Last updated: 2026-11-09
+
+| Property | Pattern / Token |
+| --- | --- |
+| Brand Mark | Espresso brown calendar squircle (`#3B221C`), solid white coffee cup & handle cutout, white notification dot |
+| Master Icon | 1024x1024 RGBA on pure white background (`#FFFFFF`) with balanced optical centering matching specialty cafe aesthetics |
+| Master Logo | 1024x1024 RGBA transparent background asset (`assets/icons/app_logo.png`) |
+| Android Adaptive | Multi-density foregrounds (`ic_launcher_foreground.png` from mdpi to xxxhdpi) scaled to fit strictly within 66dp safe circular radius (max radius 125.7px in 432px xxxhdpi canvas); adaptive background `#FFFFFF` |
+| iOS AppIcon | 15 resolution variants up to 1024x1024 compliant with Apple Human Interface Guidelines and App Store submission standards |
+
 ### Native Home Screen Widgets (Metabolism & Quick Log)
 
 Files: `android/app/src/main/res/layout/widget_metabolism.xml`, `android/app/src/main/res/layout/widget_quick_log.xml`, `android/app/src/main/kotlin/com/coffeeaholic/app/MetabolismWidgetProvider.kt`, `android/app/src/main/kotlin/com/coffeeaholic/app/QuickLogWidgetProvider.kt`, `android/app/src/main/kotlin/com/coffeeaholic/app/WidgetThemeHelper.kt`, `lib/core/services/widget_sync_service.dart`, `lib/features/shell/main_shell.dart`
@@ -222,14 +236,21 @@ Last updated: 2026-10-11
 | Refresh Button | Theme button background with `ic_widget_refresh` tinted to `theme_text_muted`, triggers immediate native recalculation broadcast |
 | Periodic Update | Scheduled 5-minute `AlarmManager` repeating tick recalculates decay curve dynamically in Kotlin without waking Flutter engine |
 | Headless 1-Tap Logging | Broadcast intent (`ACTION_LOG_DRINK`) writes directly into Drift SQLite `drink_entries` without opening app window; provides instant system toast and live metabolism decay updates |
-| Grid & Responsive Sizing | Up to 6 drinks across 2 rows; uses dynamic layout weights (`layout_weight="1"`) so buttons stretch proportionally to fill any card height without dead space. Adapts automatically to compact/narrow dimensions (hiding Row 2 when < 100dp height, hiding subtitle and custom button when < 220dp width, hiding 3rd column when < 180dp width, hiding mg line and status pill when < 65dp height) |
-| Large Metabolism Layout | Multi-metric dashboard (`In 6h`, `Today / Limit`, `Clears in`, and timestamp) rendered side-by-side with active caffeine whenever width is wide (`minWidth >= 180dp`), filling large widgets with useful data instead of empty voids |
+| Grid & Responsive Sizing | Up to 6 drinks across 2 rows; uses dynamic layout weights (`layout_weight="1"`) so buttons stretch proportionally to fill any card height without dead space. Adapts automatically to compact/narrow dimensions (hiding Row 2 when < 100dp height, hiding subtitle and custom button when < 220dp width, hiding 3rd column when < 225dp width, hiding mg line and status pill when < 65dp height) |
+| Large Metabolism Layout | Multi-metric dashboard (`In 6h`, `Today / Limit`, `Clears in`, and timestamp) rendered side-by-side with active caffeine in hero dashboard (`minWidth >= 225dp`, `minHeight >= 105dp`). In 2×2 square cards (`minWidth < 225dp`), Today box is omitted to grant caffeine display full width and 2 milestone cards (~75dp each) are shown, completely preventing letter wrapping and text overlap |
 | Log Feedback | Single persistent heads-up notification ("☕ [Drink] Logged • +[mg] caffeine • Today: [total] mg") with direct app opening tap intent; redundant toast removed to prevent double feedback |
 | Custom Log | "+ Custom" action deep links to `coffeeaholic://log` to present `LogDrinkSheet` |
 
 **Pattern notes:**
 - Mathematical continuous half-life decay ($C(t) = C_0 \cdot 0.5^{t/6}$) is evaluated natively on Android/iOS, ensuring 5-minute precision and instant manual refresh responses with near-zero battery usage.
-- Resizable vertically and horizontally with responsive breakpoint handling that gracefully reduces secondary elements instead of clipping or breaking, and expands to fill large launchers gracefully.
+- Standardized into 4 distinct Material 3 grid tiers:
+  - **Tier 1 (2×1 Glance):** 180×85dp, essential hero stat / 2 tactile drink cards.
+  - **Tier 2 (4×1 Action Bar):** 360×85dp, full home screen horizontal speed bar with 4 drink cards or split metabolism.
+  - **Tier 3 (2×2 Square Card):** 180×180dp, circular decay ring or 2×2 drink grid.
+  - **Tier 4 (4×2 Hero Dashboard):** 360×180dp, complete coffee command center.
+- Card corners upgraded to 24dp Material 3 squircle radius, buttons to 14dp.
+- Micro-text eliminated; all labels standardized to ≥ 11sp with clear visual hierarchy.
+- Preview showcase graphics (`widget_preview_metabolism.png` and `widget_preview_quick_log.png`) declared via `android:previewImage`, fixing Honor MagicOS and EMUI launcher picker showcase.
 - Instant theme updates triggered by `OnboardingController.saveTheme()` and `TrackingController._syncWidgets()`.
 - Safe SharedPreferences type coercion via `getSafeInt()` ensures Flutter 64-bit Dart int storage never causes Android runtime cast exceptions.
 

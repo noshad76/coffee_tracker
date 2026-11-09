@@ -325,11 +325,6 @@ class _LimitContent extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.x4),
-        const _Description(
-          'You can change this anytime in Settings.',
-          centered: true,
-        ),
       ],
     );
   }

@@ -6,14 +6,20 @@ class _WelcomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final isCompact = MediaQuery.sizeOf(context).height < 720;
+    final emblemSize = isCompact ? 104.0 : 140.0;
+    final emblemMid = isCompact ? 76.0 : 104.0;
+    final emblemCore = isCompact ? 56.0 : 76.0;
+    final emblemIcon = isCompact ? 28.0 : 38.0;
+
     return Column(
       children: [
-        const SizedBox(height: 8),
+        SizedBox(height: isCompact ? 4 : 8),
         // Glowing coffee emblem matching reference
         Center(
           child: Container(
-            width: 140,
-            height: 140,
+            width: emblemSize,
+            height: emblemSize,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: palette.brand500.withValues(alpha: 0.08),
@@ -23,8 +29,8 @@ class _WelcomeContent extends StatelessWidget {
             ),
             child: Center(
               child: Container(
-                width: 104,
-                height: 104,
+                width: emblemMid,
+                height: emblemMid,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
@@ -33,8 +39,8 @@ class _WelcomeContent extends StatelessWidget {
                 ),
                 child: Center(
                   child: Container(
-                    width: 76,
-                    height: 76,
+                    width: emblemCore,
+                    height: emblemCore,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
@@ -45,14 +51,14 @@ class _WelcomeContent extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: palette.brand900.withValues(alpha: 0.6),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
+                          blurRadius: isCompact ? 12 : 20,
+                          offset: Offset(0, isCompact ? 4 : 8),
                         ),
                       ],
                     ),
                     child: Icon(
                       Icons.coffee_rounded,
-                      size: 38,
+                      size: emblemIcon,
                       color: palette.brand50,
                     ),
                   ),
@@ -61,7 +67,7 @@ class _WelcomeContent extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        SizedBox(height: isCompact ? 10 : 18),
         Text.rich(
           TextSpan(
             text: 'Know your\n',
@@ -78,10 +84,10 @@ class _WelcomeContent extends StatelessWidget {
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
             height: 1.15,
-            fontSize: 34,
+            fontSize: isCompact ? 28 : 34,
           ),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: isCompact ? 6 : 10),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 290),
           child: Text(
@@ -89,31 +95,31 @@ class _WelcomeContent extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: palette.textMuted,
-              fontSize: 13,
-              height: 1.45,
+              fontSize: isCompact ? 12 : 13,
+              height: 1.4,
             ),
           ),
         ),
-        const SizedBox(height: 22),
+        SizedBox(height: isCompact ? 14 : 22),
         const _BenefitTile(
           icon: Icons.bolt_rounded,
           title: 'One-tap logging',
           subtitle: 'Add a drink in a second',
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: isCompact ? 6 : 10),
         const _BenefitTile(
           icon: Icons.show_chart_rounded,
           title: 'Clear patterns',
           subtitle: 'Daily, weekly and monthly intake',
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: isCompact ? 6 : 10),
         const _BenefitTile(
           icon: Icons.nights_stay_outlined,
           title: 'Sleep-safe cutoff',
           subtitle: 'Know when caffeine stops affecting you',
           informational: true,
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: isCompact ? 8 : 14),
       ],
     );
   }
