@@ -5,6 +5,7 @@
 **Phase:** Complete Native Flutter Client
 
 **Last completed:**
+- Updated Android `applicationId`/`namespace`/Kotlin package, iOS `PRODUCT_BUNDLE_IDENTIFIER` & URL identifier, and widget App Group ID to `com.proplantix.coffeeaholic` (`group.com.proplantix.coffeeaholic`).
 - Native Home Screen Widgets (Metabolism Overview & Quick Log):
   - Fixed SharedPreferences `ClassCastException` (`Long` to `Integer`) by introducing safe type conversion extension `SharedPreferences.getSafeInt()`, preventing crash on widget receiver startup.
   - Quick Log Confirmation Notification: When logging a drink via widget 1-tap, posts a high-priority system notification ("☕ [Drink] Logged • +[mg] caffeine • Today: [total] mg") in addition to system toast, with a tap action that opens the app's Today screen.

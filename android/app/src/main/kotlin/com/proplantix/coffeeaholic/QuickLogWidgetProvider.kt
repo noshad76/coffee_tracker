@@ -1,4 +1,4 @@
-package com.coffeeaholic.app
+package com.proplantix.coffeeaholic
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -22,7 +22,7 @@ import java.io.File
 class QuickLogWidgetProvider : HomeWidgetProvider() {
 
     companion object {
-        const val ACTION_LOG_DRINK = "com.coffeeaholic.app.ACTION_LOG_DRINK"
+        const val ACTION_LOG_DRINK = "com.proplantix.coffeeaholic.ACTION_LOG_DRINK"
         const val PREFS_NAME = "HomeWidgetPreferences"
 
         data class QuickDrinkItem(

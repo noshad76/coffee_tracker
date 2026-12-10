@@ -224,7 +224,7 @@ Last updated: 2026-11-09
 
 ### Native Home Screen Widgets (Metabolism & Quick Log)
 
-Files: `android/app/src/main/res/layout/widget_metabolism.xml`, `android/app/src/main/res/layout/widget_quick_log.xml`, `android/app/src/main/kotlin/com/coffeeaholic/app/MetabolismWidgetProvider.kt`, `android/app/src/main/kotlin/com/coffeeaholic/app/QuickLogWidgetProvider.kt`, `android/app/src/main/kotlin/com/coffeeaholic/app/WidgetThemeHelper.kt`, `lib/core/services/widget_sync_service.dart`, `lib/features/shell/main_shell.dart`
+Files: `android/app/src/main/res/layout/widget_metabolism.xml`, `android/app/src/main/res/layout/widget_quick_log.xml`, `android/app/src/main/kotlin/com/proplantix/coffeeaholic/MetabolismWidgetProvider.kt`, `android/app/src/main/kotlin/com/proplantix/coffeeaholic/QuickLogWidgetProvider.kt`, `android/app/src/main/kotlin/com/proplantix/coffeeaholic/WidgetThemeHelper.kt`, `lib/core/services/widget_sync_service.dart`, `lib/features/shell/main_shell.dart`
 Last updated: 2026-10-11
 
 | Property | Pattern / Token |

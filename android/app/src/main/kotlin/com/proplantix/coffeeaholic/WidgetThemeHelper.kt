@@ -1,4 +1,4 @@
-package com.coffeeaholic.app
+package com.proplantix.coffeeaholic
 
 import android.content.SharedPreferences
 import android.graphics.Color

@@ -1,4 +1,4 @@
-package com.coffeeaholic.app
+package com.proplantix.coffeeaholic
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -33,7 +33,7 @@ class MetabolismWidgetProvider : HomeWidgetProvider() {
 
     companion object {
         const val PREFS_NAME = "HomeWidgetPreferences"
-        const val ACTION_REFRESH_METABOLISM = "com.coffeeaholic.app.ACTION_REFRESH_METABOLISM"
+        const val ACTION_REFRESH_METABOLISM = "com.proplantix.coffeeaholic.ACTION_REFRESH_METABOLISM"
         const val REFRESH_BTN_REQUEST_CODE = 1001
         const val ALARM_REQUEST_CODE = 2002
 

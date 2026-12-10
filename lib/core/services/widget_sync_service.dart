@@ -8,7 +8,7 @@ import '../../features/tracking/models/tracking_models.dart';
 import '../models/coffee_theme_preset.dart';
 
 class WidgetSyncService {
-  static const appGroupId = 'group.com.coffeeaholic.app';
+  static const appGroupId = 'group.com.proplantix.coffeeaholic';
   static const metabolismWidgetAndroid = 'MetabolismWidgetProvider';
   static const quickLogWidgetAndroid = 'QuickLogWidgetProvider';
   static const metabolismWidgetIOS = 'MetabolismWidget';
@@ -154,7 +154,10 @@ class WidgetSyncService {
       );
       for (var i = 0; i < favorites.length; i++) {
         final drink = favorites[i];
-        await HomeWidget.saveWidgetData<String>('quick_drink_${i}_id', drink.id);
+        await HomeWidget.saveWidgetData<String>(
+          'quick_drink_${i}_id',
+          drink.id,
+        );
         await HomeWidget.saveWidgetData<String>(
           'quick_drink_${i}_name',
           drink.name,

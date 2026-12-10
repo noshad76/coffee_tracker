@@ -69,7 +69,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.coffeeaholic.app.ACTION_REFRESH_METABOLISM" />
+                <action android:name="com.proplantix.coffeeaholic.ACTION_REFRESH_METABOLISM" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -84,7 +84,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.coffeeaholic.app.ACTION_LOG_DRINK" />
+                <action android:name="com.proplantix.coffeeaholic.ACTION_LOG_DRINK" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
